@@ -1,4 +1,4 @@
-Cookie Consent implementation docs with ZOOT theme.
+Cookie Consent implementation docs with UrbanStore theme.
 
 ## GTM Tag Source
 
@@ -11,7 +11,6 @@ Cookie Consent implementation docs with ZOOT theme.
     dataLayer.push(arguments);
   }
 
-  // Optional: add own translations
   window.CookieConsentTranslations = {
     locale: 'cs-CZ',
     tabAgree: {
@@ -56,19 +55,10 @@ Cookie Consent implementation docs with ZOOT theme.
     lastUpdated: 'Prohlášení o cookies bylo naposledy aktualizováno %date.',
   };
 
-  // Optional: add own theme
   window.CookieConsentTheme = {
-    'base-color': '#393939',
-    'base-font-size': '15px',
-    'base-line': '1px solid #d0d0d0',
-    'base-font-family': 'sans-serif',
     'border-radius': '0',
 
-    'color-grey': '#d6d6d6',
     'color-primary': '#cfad69',
-    'color-text-light': '#757575',
-    'color-text': '#242424',
-    'color-white': '#fff',
 
     'button-default__bg-color': '#f3f3f2',
     'button-default__color': '#676767',
@@ -83,14 +73,9 @@ Cookie Consent implementation docs with ZOOT theme.
 
     'button-primary__bg-color': '#cfad69',
     'button-primary__color': '#fff',
-    'button-primary__text-transform': 'uppercase',
-    'button-primary__border': '0 none',
-    'button-primary__box-shadow': 'none',
 
     'button-primary--hover__bg-color': '#cfad69',
     'button-primary--hover__color': '#fff',
-    'button-primary--hover__border': '0 none',
-    'button-primary--hover__box-shadow': 'none',
   };
 
   // Send default consent with actual consent options.
@@ -106,22 +91,12 @@ Cookie Consent implementation docs with ZOOT theme.
 
   // Send updated consent with actual consent options.
   window.addEventListener('consent-updated', function () {
-    // GTM consent
     dataLayerPush('consent', 'update', {
       'ad_storage': window.CookieConsent.marketing ? GRANTED : DENIED,
       'analytics_storage': window.CookieConsent.statistics ? GRANTED : DENIED,
       'personalization_storage': window.CookieConsent.preferences ? GRANTED : DENIED,
       'functionality_storage': GRANTED,
       'security_storage': GRANTED,
-    });
-    
-    // Custom consent from document
-    dataLayer.push({
-      'event':'cookie_consent_update',
-      'type': window.CookieConsent.type,
-      'personalization': window.CookieConsent.preferences ? GRANTED : DENIED,
-      'ad': window.CookieConsent.marketing ? GRANTED : DENIED,
-      'analytics': window.CookieConsent.statistics ? GRANTED : DENIED,    
     });
   });
 
