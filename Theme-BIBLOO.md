@@ -11,7 +11,6 @@ Cookie Consent implementation docs with BIBLOO theme.
     dataLayer.push(arguments);
   }
 
-  // Optional: add own translations
   window.CookieConsentTranslations = {
     locale: 'cs-CZ',
     tabAgree: {
@@ -56,7 +55,6 @@ Cookie Consent implementation docs with BIBLOO theme.
     lastUpdated: 'Prohlášení o cookies bylo naposledy aktualizováno %date.',
   };
 
-  // Optional: add own theme
   window.CookieConsentTheme = {
     'base-color': '#3c3c3c',
     'border-radius': '0',
