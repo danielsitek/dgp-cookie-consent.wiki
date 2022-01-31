@@ -85,12 +85,22 @@ Cookie Consent implementation docs with Different theme.
 
   // Send updated consent with actual consent options.
   window.addEventListener('consent-updated', function () {
+    // GTM consent
     dataLayerPush('consent', 'update', {
       'ad_storage': window.CookieConsent.marketing ? GRANTED : DENIED,
       'analytics_storage': window.CookieConsent.statistics ? GRANTED : DENIED,
       'personalization_storage': window.CookieConsent.preferences ? GRANTED : DENIED,
       'functionality_storage': GRANTED,
       'security_storage': GRANTED,
+    });
+    
+    // Custom consent from document
+    dataLayer.push({
+      'event':'cookie_consent_update',
+      'type': window.CookieConsent.type,
+      'personalization': window.CookieConsent.preferences ? GRANTED : DENIED,
+      'ad': window.CookieConsent.marketing ? GRANTED : DENIED,
+      'analytics': window.CookieConsent.statistics ? GRANTED : DENIED,    
     });
   });
 
