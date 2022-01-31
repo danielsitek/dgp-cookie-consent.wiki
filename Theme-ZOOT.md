@@ -11,7 +11,6 @@ Cookie Consent implementation docs with ZOOT theme.
     dataLayer.push(arguments);
   }
 
-  // Optional: add own translations
   window.CookieConsentTranslations = {
     locale: 'cs-CZ',
     tabAgree: {
